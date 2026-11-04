@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:5017
+
+### No token -> 401
+GET {{baseUrl}}/todos
+
+### Get tokens (Development only)
+# @name alice
+GET {{baseUrl}}/dev/token?user=alice
+
+###
+# @name bob
+GET {{baseUrl}}/dev/token?user=bob
+
+###
+# @name admin
+GET {{baseUrl}}/dev/token?user=root&roles=Admin
+
+### Alice creates a todo
+# @name created
+POST {{baseUrl}}/todos
+Authorization: Bearer {{alice.response.body.*}}
+Content-Type: application/json
+
+{ "title": "Alice's secret plan" }
+
+### Bob can't see it (404, not 403: he can't even tell it exists)
+GET {{baseUrl}}/todos/{{created.response.body.$.id}}
+Authorization: Bearer {{bob.response.body.*}}
+
+### Bob's list is empty
+GET {{baseUrl}}/todos
+Authorization: Bearer {{bob.response.body.*}}
+
+### Alice isn't an admin -> 403
+GET {{baseUrl}}/admin/todos
+Authorization: Bearer {{alice.response.body.*}}
+
+### The admin sees everything
+GET {{baseUrl}}/admin/todos
+Authorization: Bearer {{admin.response.body.*}}
+
+### Delete: 204 between 08:00 and 18:00 UTC, 403 otherwise
+DELETE {{baseUrl}}/todos/{{created.response.body.$.id}}
+Authorization: Bearer {{alice.response.body.*}}

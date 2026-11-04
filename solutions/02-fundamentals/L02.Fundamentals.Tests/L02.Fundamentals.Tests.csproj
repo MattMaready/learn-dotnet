@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\L02.Fundamentals\L02.Fundamentals.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "L12.Worker": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

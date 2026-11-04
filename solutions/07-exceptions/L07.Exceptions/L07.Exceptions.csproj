@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Exercise 5: stricter analyzers. With TreatWarningsAsErrors on, any CA warning breaks the build. -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="L07.Exceptions.Tests" />
+  </ItemGroup>
+</Project>

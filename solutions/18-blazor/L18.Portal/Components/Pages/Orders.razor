@@ -1,0 +1,94 @@
+@page "/orders"
+@rendermode InteractiveServer
+@using L18.Portal.Data
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject OrderService OrderService
+
+<PageTitle>Orders</PageTitle>
+
+<h1>Orders</h1>
+
+@* Exercise 1: a QuickGrid whose paging and sorting happen in the database (ItemsProvider). *@
+
+<div class="mb-3" style="max-width: 20rem">
+    <input class="form-control" placeholder="Filter by customer…"
+           @bind="customerFilter" @bind:event="oninput" @bind:after="RefreshAsync" />
+</div>
+
+@if (message is not null)
+{
+    <div class="alert alert-info">@message</div>
+}
+
+<QuickGrid @ref="grid" ItemsProvider="itemsProvider" Pagination="pagination" Class="table table-sm">
+    <PropertyColumn Property="o => o.Id" Sortable="true" />
+    <PropertyColumn Property="o => o.CustomerName" Title="Customer" Sortable="true" />
+    <PropertyColumn Property="o => o.PlacedAt" Title="Placed" Format="yyyy-MM-dd" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
+    <PropertyColumn Property="o => o.Status" Sortable="true" />
+    <PropertyColumn Property="o => o.Total" Format="C" Sortable="true" Align="Align.End" />
+    @* Both TemplateColumn and AuthorizeView call their parameter "context", so rename one. *@
+    <TemplateColumn Title="" Context="order">
+        @* Exercise 4: only admins SEE the button... *@
+        <AuthorizeView Roles="@OrderService.AdminRole">
+            @if (order.Status == OrderStatus.Pending)
+            {
+                <button class="btn btn-sm btn-outline-danger" @onclick="() => AskToCancel(order)">Cancel</button>
+            }
+        </AuthorizeView>
+    </TemplateColumn>
+</QuickGrid>
+
+<Paginator State="pagination" />
+
+<ConfirmDialog Visible="pendingCancel is not null" Title="Cancel order?" ConfirmText="Cancel order" CancelText="Keep it" OnClose="OnConfirmClosed">
+    Cancel order <strong>#@pendingCancel?.Id</strong> for @pendingCancel?.CustomerName (@pendingCancel?.Total.ToString("C"))?
+</ConfirmDialog>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState>? AuthState { get; set; }
+
+    private QuickGrid<OrderRow>? grid;
+    private readonly PaginationState pagination = new() { ItemsPerPage = 15 };
+    private GridItemsProvider<OrderRow>? itemsProvider;
+    private string? customerFilter;
+    private OrderRow? pendingCancel;
+    private string? message;
+
+    protected override void OnInitialized()
+    {
+        itemsProvider = async request =>
+        {
+            var (items, total) = await OrderService.PageAsync(
+                query => request.ApplySorting(query),
+                request.StartIndex,
+                request.Count ?? pagination.ItemsPerPage,
+                string.IsNullOrWhiteSpace(customerFilter) ? null : customerFilter,
+                request.CancellationToken);
+            return GridItemsProviderResult.From(items.ToList(), total);
+        };
+    }
+
+    private async Task RefreshAsync() => await pagination.SetCurrentPageIndexAsync(0);
+
+    private void AskToCancel(OrderRow row) => pendingCancel = row;
+
+    private async Task OnConfirmClosed(bool confirmed)
+    {
+        var row = pendingCancel;
+        pendingCancel = null;
+        if (!confirmed || row is null || AuthState is null) return;
+
+        try
+        {
+            // ...and the service ENFORCES the rule, whatever the UI shows.
+            await OrderService.CancelAsync(row.Id, (await AuthState).User);
+            message = $"Order #{row.Id} cancelled.";
+        }
+        catch (Exception ex) when (ex is NotAllowedException or InvalidOperationException)
+        {
+            message = ex.Message;
+        }
+
+        if (grid is not null) await grid.RefreshDataAsync();
+    }
+}

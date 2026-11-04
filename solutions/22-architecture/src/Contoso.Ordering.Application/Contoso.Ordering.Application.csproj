@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Use cases and ports (interfaces). Knows the domain; knows nothing about EF Core or HTTP. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Contoso.Ordering.Domain\Contoso.Ordering.Domain.csproj" />
+  </ItemGroup>
+</Project>

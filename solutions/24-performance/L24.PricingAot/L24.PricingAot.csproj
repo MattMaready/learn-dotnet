@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Exercise 5: a Native AOT service.
+       Publish:  dotnet publish -c Release -r win-x64     (or linux-x64 inside a container)
+       Windows AOT publishing needs Visual Studio's "Desktop development with C++" workload. -->
+  <PropertyGroup>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+</Project>

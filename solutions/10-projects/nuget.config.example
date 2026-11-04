@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exercise 5: consume a locally packed package from another solution.
+     Copy this file next to the OTHER solution as nuget.config and fix the path. -->
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="local" value="C:\work\learning\dotnet\solutions\10-projects\artifacts" />
+  </packageSources>
+
+  <!-- Package source mapping: Contoso.* may ONLY come from the local/internal feed.
+       This blocks "dependency confusion" attacks where someone publishes a
+       same-named package to nuget.org. -->
+  <packageSourceMapping>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+    <packageSource key="local">
+      <package pattern="Contoso.*" />
+    </packageSource>
+  </packageSourceMapping>
+</configuration>

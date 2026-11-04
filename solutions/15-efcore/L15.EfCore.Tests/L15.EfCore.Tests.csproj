@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\L15.EfCore\L15.EfCore.csproj" />
+    <ProjectReference Include="..\L15.TodoApi\L15.TodoApi.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:5022
+@customerId = 0b3c8a2e-5d1f-4c7e-9a10-2f6d8e4b1c11
+
+### Get a token for a customer (Development only)
+# @name token
+GET {{baseUrl}}/dev/token?customerId={{customerId}}
+
+### Warehouse staff token
+# @name warehouse
+GET {{baseUrl}}/dev/token?roles=Warehouse
+
+### Place an order (Clean Architecture use case)
+# @name placed
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token.response.body.*}}
+Content-Type: application/json
+
+{ "lines": [ { "sku": "TENT-1", "quantity": 2, "unitPrice": 199.00, "currency": "USD" },
+             { "sku": "STOVE-1", "quantity": 1, "unitPrice": 49.50, "currency": "USD" } ] }
+
+### Mixed currencies -> 400 from the domain rule
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token.response.body.*}}
+Content-Type: application/json
+
+{ "lines": [ { "sku": "A", "quantity": 1, "unitPrice": 10, "currency": "USD" },
+             { "sku": "B", "quantity": 1, "unitPrice": 10, "currency": "EUR" } ] }
+
+### Add a note (vertical slice)
+POST {{baseUrl}}/orders/{{placed.response.body.$.id}}/notes
+Authorization: Bearer {{token.response.body.*}}
+Content-Type: application/json
+
+{ "text": "Please leave at the back door" }
+
+### Ship it (vertical slice, Warehouse role)
+POST {{baseUrl}}/orders/{{placed.response.body.$.id}}/ship
+Authorization: Bearer {{warehouse.response.body.*}}
+
+### Cancel after shipping -> 409
+POST {{baseUrl}}/orders/{{placed.response.body.$.id}}/cancel
+Authorization: Bearer {{token.response.body.*}}
+Content-Type: application/json
+
+{ "reason": "Changed my mind" }
+
+### List (EF projection) and history (Dapper)
+GET {{baseUrl}}/orders
+Authorization: Bearer {{token.response.body.*}}
+
+###
+GET {{baseUrl}}/orders/history
+Authorization: Bearer {{token.response.body.*}}

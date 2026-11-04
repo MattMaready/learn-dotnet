@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Exercise 4: Native AOT.
+       Publish:  dotnet publish -c Release -r win-x64
+       Native AOT publishing on Windows needs the "Desktop development with C++" workload
+       in the Visual Studio Installer (it supplies the native linker). A normal build works without it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

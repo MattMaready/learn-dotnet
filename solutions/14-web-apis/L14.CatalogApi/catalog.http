@@ -1,0 +1,41 @@
+@baseUrl = https://localhost:7014
+
+### Controllers: create
+POST {{baseUrl}}/api/controllers/products
+Content-Type: application/json
+
+{ "name": "Trail Tent", "price": 199.99, "sku": "TNT-0001", "tags": ["camping"] }
+
+### Controllers: invalid (automatic 400 from [ApiController])
+POST {{baseUrl}}/api/controllers/products
+Content-Type: application/json
+
+{ "name": "x", "price": 0, "sku": "bad" }
+
+### Controllers: duplicate SKU -> 409 from DomainExceptionHandler
+POST {{baseUrl}}/api/controllers/products
+Content-Type: application/json
+
+{ "name": "Trail Tent 2", "price": 10, "sku": "TNT-0001" }
+
+### Minimal API v1: create (FluentValidation filter)
+# @name created
+POST {{baseUrl}}/api/v1/products
+Content-Type: application/json
+
+{ "name": "Camp Stove", "price": 49.50, "sku": "STV-0002" }
+
+### Minimal API v1: price as a number
+GET {{baseUrl}}/api/v1/products/{{created.response.body.$.id}}
+
+### Minimal API v2: price as { amount, currency }
+GET {{baseUrl}}/api/v2/products/{{created.response.body.$.id}}
+
+### Unsupported version -> 404 (with URL-segment versioning the URL simply does not exist)
+GET {{baseUrl}}/api/v3/products
+
+### Not found -> 404 ProblemDetails
+DELETE {{baseUrl}}/api/v1/products/00000000-0000-0000-0000-000000000000
+
+### Unexpected error -> 500 (no details outside Development)
+GET {{baseUrl}}/api/crash

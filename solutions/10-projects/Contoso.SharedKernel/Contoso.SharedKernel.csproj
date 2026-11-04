@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Exercise 5: a packable library.
+       Pack:  dotnet pack -c Release -o ../artifacts
+       Then see ../README.md for consuming it from another solution. -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>Contoso.SharedKernel</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Contoso</Authors>
+    <Description>Result, Error and other shared building blocks.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

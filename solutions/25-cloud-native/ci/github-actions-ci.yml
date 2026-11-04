@@ -1,0 +1,82 @@
+# Exercise 4: CI for the solutions folder.
+# To use it, put the solutions folder in a GitHub repository and copy this file to
+# .github/workflows/ci.yml at the repository root. If "solutions" isn't the repository root,
+# set SOLUTION_DIR below accordingly.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  SOLUTION_DIR: .
+  DOTNET_NOLOGO: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SOLUTION_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: ${{ env.SOLUTION_DIR }}/global.json
+
+      - name: Restore
+        run: dotnet restore Solutions.slnx
+
+      - name: Check formatting
+        run: dotnet format Solutions.slnx --verify-no-changes --no-restore
+
+      - name: Build (warnings are errors)
+        run: dotnet build Solutions.slnx --no-restore -c Release
+
+      # Docker is available on GitHub's Ubuntu runners, so the PostgreSQL Testcontainers
+      # tests (Lesson 23) and the Aspire end-to-end test (Lesson 25) run here instead of skipping.
+      - name: Test
+        run: dotnet test --solution Solutions.slnx --no-build -c Release --report-xunit-trx --results-directory TestResults
+
+      - name: Fail on vulnerable packages
+        run: |
+          dotnet list Solutions.slnx package --vulnerable --include-transitive | tee vulnerable.txt
+          ! grep -q "has the following vulnerable packages" vulnerable.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: ${{ env.SOLUTION_DIR }}/TestResults
+
+  publish-image:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        working-directory: ${{ env.SOLUTION_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: ${{ env.SOLUTION_DIR }}/global.json
+
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      # No Dockerfile needed: the SDK builds the image (see Contoso.Ordering.Host.csproj).
+      - name: Build and push the image
+        run: >
+          dotnet publish 25-cloud-native/Contoso.Ordering.Host -c Release -t:PublishContainer
+          -p ContainerRegistry=ghcr.io
+          -p ContainerRepository=${{ github.repository_owner }}/ordering-api
+          -p ContainerImageTags='"${{ github.sha }};latest"'

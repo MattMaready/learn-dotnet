@@ -1,0 +1,108 @@
+@page "/orders/new"
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+@using L18.Portal.Data
+@inject OrderService OrderService
+@inject NavigationManager Nav
+
+<PageTitle>New order</PageTitle>
+
+<h1>New order</h1>
+
+@* Exercise 2: a form with a dynamic list of lines, validation, and a running total. *@
+
+<EditForm EditContext="editContext" OnValidSubmit="SaveAsync" FormName="new-order">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3" style="max-width: 24rem">
+        <label class="form-label" for="customer">Customer</label>
+        <InputText id="customer" class="form-control" @bind-Value="model.CustomerName" />
+        <ValidationMessage For="() => model.CustomerName" />
+    </div>
+
+    <table class="table table-sm align-middle" style="max-width: 48rem">
+        <thead>
+            <tr><th>SKU</th><th style="width:7rem">Quantity</th><th style="width:9rem">Unit price</th><th class="text-end">Subtotal</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var line in model.Lines)
+            {
+                <tr @key="line">
+                    <td><InputText class="form-control form-control-sm" @bind-Value="line.Sku" /></td>
+                    <td><InputNumber class="form-control form-control-sm" @bind-Value="line.Quantity" /></td>
+                    <td><InputNumber class="form-control form-control-sm" @bind-Value="line.UnitPrice" /></td>
+                    <td class="text-end">@line.Subtotal.ToString("C")</td>
+                    <td><button type="button" class="btn btn-sm btn-link text-danger" @onclick="() => RemoveLine(line)">Remove</button></td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><button type="button" class="btn btn-sm btn-outline-secondary" @onclick="AddLine">Add line</button></td>
+                <td class="text-end fw-bold">@model.Total.ToString("C")</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Place order</button>
+</EditForm>
+
+@code {
+    private readonly OrderForm model = new();
+    private EditContext editContext = null!;
+    private ValidationMessageStore messages = null!;
+
+    protected override void OnInitialized()
+    {
+        model.Lines.Add(new LineForm());
+        editContext = new EditContext(model);
+        messages = new ValidationMessageStore(editContext);
+
+        // DataAnnotationsValidator checks the top-level model. The rules about the LINES are
+        // checked here, every time the form is validated.
+        editContext.OnValidationRequested += (_, _) => ValidateLines();
+        editContext.OnFieldChanged += (_, _) => messages.Clear();
+    }
+
+    private void ValidateLines()
+    {
+        messages.Clear();
+        if (model.Lines.Count == 0)
+            messages.Add(() => model.Lines, "Add at least one line.");
+
+        for (int i = 0; i < model.Lines.Count; i++)
+        {
+            var line = model.Lines[i];
+            if (string.IsNullOrWhiteSpace(line.Sku)) messages.Add(() => model.Lines, $"Line {i + 1}: SKU is required.");
+            if (line.Quantity < 1) messages.Add(() => model.Lines, $"Line {i + 1}: quantity must be at least 1.");
+            if (line.UnitPrice <= 0) messages.Add(() => model.Lines, $"Line {i + 1}: price must be positive.");
+        }
+    }
+
+    private void AddLine() => model.Lines.Add(new LineForm());
+    private void RemoveLine(LineForm line) => model.Lines.Remove(line);
+
+    private async Task SaveAsync()
+    {
+        var id = await OrderService.CreateAsync(model.CustomerName!,
+            [.. model.Lines.Select(l => new NewOrderLine(l.Sku!.Trim(), l.Quantity, l.UnitPrice))]);
+        Nav.NavigateTo($"/orders?created={id}");
+    }
+
+    private sealed class OrderForm
+    {
+        [Required, StringLength(200)] public string? CustomerName { get; set; }
+        public List<LineForm> Lines { get; } = [];
+        public decimal Total => Lines.Sum(l => l.Subtotal);
+    }
+
+    private sealed class LineForm
+    {
+        public string? Sku { get; set; }
+        public int Quantity { get; set; } = 1;
+        public decimal UnitPrice { get; set; }
+        public decimal Subtotal => Quantity * UnitPrice;
+    }
+}

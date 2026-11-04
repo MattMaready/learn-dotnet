@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\L07.Exceptions\L07.Exceptions.csproj" />
+  </ItemGroup>
+</Project>

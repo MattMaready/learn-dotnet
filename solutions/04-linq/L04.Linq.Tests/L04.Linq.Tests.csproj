@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\L04.Linq\L04.Linq.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Exercise 1: nullable warnings are errors. (TreatWarningsAsErrors in Directory.Build.props
+         already covers this; this line shows the narrower setting the lesson describes.) -->
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

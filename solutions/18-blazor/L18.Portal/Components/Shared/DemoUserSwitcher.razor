@@ -1,0 +1,18 @@
+@rendermode InteractiveServer
+@using L18.Portal.Auth
+@inject AuthenticationStateProvider AuthProvider
+
+@* DEMO ONLY: switch between a viewer and an order admin. *@
+<div class="px-3 py-2 text-light small">
+    <AuthorizeView>
+        Signed in as <strong>@context.User.Identity?.Name</strong>
+    </AuthorizeView>
+    <div class="btn-group btn-group-sm mt-1">
+        <button class="btn btn-outline-light" @onclick="() => Switch(false)">Viewer</button>
+        <button class="btn btn-outline-light" @onclick="() => Switch(true)">Admin</button>
+    </div>
+</div>
+
+@code {
+    private void Switch(bool admin) => ((DemoAuthenticationStateProvider)AuthProvider).SignInAs(admin);
+}

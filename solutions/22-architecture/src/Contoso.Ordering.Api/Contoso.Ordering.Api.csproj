@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The host: composes everything (DI, middleware, endpoints). Vertical slices live in Features/. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contoso.Ordering.Infrastructure\Contoso.Ordering.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

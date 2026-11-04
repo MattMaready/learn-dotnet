@@ -1,0 +1,18 @@
+@baseUrl = https://localhost:7015
+
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{ "title": "Persist me" }
+
+###
+GET {{baseUrl}}/todos?search=Persist
+
+###
+PUT {{baseUrl}}/todos/1
+Content-Type: application/json
+
+{ "title": "Persisted", "isDone": true }
+
+###
+DELETE {{baseUrl}}/todos/1

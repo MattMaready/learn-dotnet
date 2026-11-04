@@ -1,0 +1,15 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.4">
+  <!-- Exercise 1: the AppHost. Set it as the startup project and press F5 (Docker must be running). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>contoso-apphost-4f2c9d1e</UserSecretsId>
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contoso.Ordering.Host\Contoso.Ordering.Host.csproj" />
+    <ProjectReference Include="..\..\19-resilience\L19.FlakyInventory\L19.FlakyInventory.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Exercise 1: the Lesson 22 Ordering API, hosted with the Aspire service defaults.
+       Exercise 3: also the container image (see the Container* properties). -->
+  <PropertyGroup>
+    <ContainerRepository>contoso/ordering-api</ContainerRepository>
+    <ContainerFamily>noble-chiseled</ContainerFamily>   <!-- minimal image: no shell, no package manager -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\22-architecture\src\Contoso.Ordering.Api\Contoso.Ordering.Api.csproj" />
+    <ProjectReference Include="..\Contoso.ServiceDefaults\Contoso.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>

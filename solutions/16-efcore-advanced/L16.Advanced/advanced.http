@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:5016
+
+### --- Exercise 1: concurrency with ETags ---
+# @name product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{ "name": "Tent", "price": 199 }
+
+### Read it: note the ETag response header
+# @name read
+GET {{baseUrl}}/products/{{product.response.body.$.id}}
+
+### Update with the current ETag -> 204 (and a NEW ETag)
+PUT {{baseUrl}}/products/{{product.response.body.$.id}}
+Content-Type: application/json
+If-Match: {{read.response.headers.ETag}}
+
+{ "name": "Tent v2", "price": 189 }
+
+### Send the SAME (now stale) ETag again -> 412 Precondition Failed
+PUT {{baseUrl}}/products/{{product.response.body.$.id}}
+Content-Type: application/json
+If-Match: {{read.response.headers.ETag}}
+
+{ "name": "Lost update", "price": 1 }
+
+### --- Exercises 2 and 3: audit, soft delete, tenants ---
+# @name invoice
+POST {{baseUrl}}/invoices
+Content-Type: application/json
+X-Tenant-Id: tenant-a
+X-User-Id: alice
+
+{ "number": "INV-001", "amount": 100 }
+
+### Tenant B can't see tenant A's invoice
+GET {{baseUrl}}/invoices
+X-Tenant-Id: tenant-b
+
+### Soft delete
+DELETE {{baseUrl}}/invoices/{{invoice.response.body.$.id}}
+X-Tenant-Id: tenant-a
+
+### Gone from the normal list...
+GET {{baseUrl}}/invoices
+X-Tenant-Id: tenant-a
+
+### ...but still in the recycle bin
+GET {{baseUrl}}/invoices/deleted
+X-Tenant-Id: tenant-a
+
+### --- Exercise 5: report (EF SqlQuery, then Dapper) ---
+GET {{baseUrl}}/reports/monthly-revenue
+
+###
+GET {{baseUrl}}/reports/monthly-revenue?dapper=true
+
+### --- Exercise 6: keyset pagination; copy nextCursor into ?after= ---
+GET {{baseUrl}}/orders?pageSize=5

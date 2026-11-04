@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Contoso.Ordering.Domain\Contoso.Ordering.Domain.csproj" />
+  </ItemGroup>
+</Project>

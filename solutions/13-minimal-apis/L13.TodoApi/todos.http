@@ -1,0 +1,57 @@
+@baseUrl = https://localhost:7013
+
+### Create
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{ "title": "Buy milk", "dueOn": "2026-12-01" }
+
+### Create another
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{ "title": "Learn ASP.NET Core" }
+
+### Invalid: empty title -> 400 ValidationProblem
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{ "title": "" }
+
+### List with filtering, sorting and paging
+GET {{baseUrl}}/todos?search=a&sort=Title&desc=true&page=1&pageSize=10
+
+### Get one
+GET {{baseUrl}}/todos/1
+
+### Update
+PUT {{baseUrl}}/todos/1
+Content-Type: application/json
+
+{ "title": "Buy oat milk", "isDone": true }
+
+### Only done items
+GET {{baseUrl}}/todos?done=true
+
+### Delete
+DELETE {{baseUrl}}/todos/2
+
+### Not found -> 404 ProblemDetails
+GET {{baseUrl}}/todos/999
+
+### Report without tenant -> 400
+GET {{baseUrl}}/reports/summary
+
+### Report with tenant
+GET {{baseUrl}}/reports/summary
+X-Tenant-Id: contoso
+
+### Send your own correlation ID and see it echoed back
+GET {{baseUrl}}/todos
+X-Correlation-Id: my-trace-123
+
+### Throws -> 500 ProblemDetails (check the timing log line)
+GET {{baseUrl}}/boom
+
+### All routes (Development only)
+GET {{baseUrl}}/debug/routes

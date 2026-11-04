@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The core: depends on nothing but the shared kernel. No EF Core, no ASP.NET Core. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\10-projects\Contoso.SharedKernel\Contoso.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

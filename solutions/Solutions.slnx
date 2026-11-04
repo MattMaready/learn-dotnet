@@ -1,0 +1,115 @@
+<Solution>
+  <Folder Name="/01-setup/">
+    <Project Path="01-setup/L01.Calc.App/L01.Calc.App.csproj" />
+    <Project Path="01-setup/L01.Calc.Core/L01.Calc.Core.csproj" />
+    <Project Path="01-setup/L01.Debugging/L01.Debugging.csproj" />
+  </Folder>
+  <Folder Name="/02-fundamentals/">
+    <Project Path="02-fundamentals/L02.Fundamentals.Tests/L02.Fundamentals.Tests.csproj" />
+    <Project Path="02-fundamentals/L02.Fundamentals/L02.Fundamentals.csproj" />
+  </Folder>
+  <Folder Name="/03-types/">
+    <Project Path="03-types/L03.Types.Tests/L03.Types.Tests.csproj" />
+    <Project Path="03-types/L03.Types/L03.Types.csproj" />
+  </Folder>
+  <Folder Name="/04-linq/">
+    <Project Path="04-linq/L04.Linq.Tests/L04.Linq.Tests.csproj" />
+    <Project Path="04-linq/L04.Linq/L04.Linq.csproj" />
+  </Folder>
+  <Folder Name="/05-modern-csharp/">
+    <Project Path="05-modern-csharp/L05.ModernCSharp.Tests/L05.ModernCSharp.Tests.csproj" />
+    <Project Path="05-modern-csharp/L05.ModernCSharp/L05.ModernCSharp.csproj" />
+  </Folder>
+  <Folder Name="/06-functional/">
+    <Project Path="06-functional/L06.Functional.Tests/L06.Functional.Tests.csproj" />
+    <Project Path="06-functional/L06.Functional/L06.Functional.csproj" />
+  </Folder>
+  <Folder Name="/07-exceptions/">
+    <Project Path="07-exceptions/L07.Exceptions.Tests/L07.Exceptions.Tests.csproj" />
+    <Project Path="07-exceptions/L07.Exceptions/L07.Exceptions.csproj" />
+  </Folder>
+  <Folder Name="/08-async/">
+    <Project Path="08-async/L08.Async.Tests/L08.Async.Tests.csproj" />
+    <Project Path="08-async/L08.Async/L08.Async.csproj" />
+  </Folder>
+  <Folder Name="/09-runtime/">
+    <Project Path="09-runtime/L09.AotHello/L09.AotHello.csproj" />
+    <Project Path="09-runtime/L09.Runtime.Tests/L09.Runtime.Tests.csproj" />
+    <Project Path="09-runtime/L09.Runtime/L09.Runtime.csproj" />
+  </Folder>
+  <Folder Name="/10-projects/">
+    <Project Path="10-projects/Contoso.SharedKernel/Contoso.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/11-testing/">
+    <Project Path="11-testing/L11.Testing.Tests/L11.Testing.Tests.csproj" />
+    <Project Path="11-testing/L11.Testing/L11.Testing.csproj" />
+  </Folder>
+  <Folder Name="/12-host/">
+    <Project Path="12-host/L12.Worker.Tests/L12.Worker.Tests.csproj" />
+    <Project Path="12-host/L12.Worker/L12.Worker.csproj" />
+  </Folder>
+  <Folder Name="/13-minimal-apis/">
+    <Project Path="13-minimal-apis/L13.TodoApi.Tests/L13.TodoApi.Tests.csproj" />
+    <Project Path="13-minimal-apis/L13.TodoApi/L13.TodoApi.csproj" />
+  </Folder>
+  <Folder Name="/14-web-apis/">
+    <Project Path="14-web-apis/L14.CatalogApi.Tests/L14.CatalogApi.Tests.csproj" />
+    <Project Path="14-web-apis/L14.CatalogApi/L14.CatalogApi.csproj" />
+  </Folder>
+  <Folder Name="/15-efcore/">
+    <Project Path="15-efcore/L15.EfCore.Tests/L15.EfCore.Tests.csproj" />
+    <Project Path="15-efcore/L15.EfCore/L15.EfCore.csproj" />
+    <Project Path="15-efcore/L15.TodoApi/L15.TodoApi.csproj" />
+  </Folder>
+  <Folder Name="/16-efcore-advanced/">
+    <Project Path="16-efcore-advanced/L16.Advanced.Tests/L16.Advanced.Tests.csproj" />
+    <Project Path="16-efcore-advanced/L16.Advanced/L16.Advanced.csproj" />
+  </Folder>
+  <Folder Name="/17-auth/">
+    <Project Path="17-auth/L17.SecureApi.Tests/L17.SecureApi.Tests.csproj" />
+    <Project Path="17-auth/L17.SecureApi/L17.SecureApi.csproj" />
+  </Folder>
+  <Folder Name="/18-blazor/">
+    <Project Path="18-blazor/L18.Portal.Tests/L18.Portal.Tests.csproj" />
+    <Project Path="18-blazor/L18.Portal/L18.Portal.csproj" />
+  </Folder>
+  <Folder Name="/19-resilience/">
+    <Project Path="19-resilience/L19.FlakyInventory/L19.FlakyInventory.csproj" />
+    <Project Path="19-resilience/L19.OrdersApi.Tests/L19.OrdersApi.Tests.csproj" />
+    <Project Path="19-resilience/L19.OrdersApi/L19.OrdersApi.csproj" />
+  </Folder>
+  <Folder Name="/20-messaging/">
+    <Project Path="20-messaging/L20.Messaging.Tests/L20.Messaging.Tests.csproj" />
+    <Project Path="20-messaging/L20.Messaging/L20.Messaging.csproj" />
+  </Folder>
+  <Folder Name="/21-observability/">
+    <Project Path="21-observability/L21.Observability.Tests/L21.Observability.Tests.csproj" />
+    <Project Path="21-observability/L21.Observability/L21.Observability.csproj" />
+  </Folder>
+  <Folder Name="/22-architecture/" />
+  <Folder Name="/22-architecture/src/">
+    <Project Path="22-architecture/src/Contoso.Ordering.Api/Contoso.Ordering.Api.csproj" />
+    <Project Path="22-architecture/src/Contoso.Ordering.Application/Contoso.Ordering.Application.csproj" />
+    <Project Path="22-architecture/src/Contoso.Ordering.Domain/Contoso.Ordering.Domain.csproj" />
+    <Project Path="22-architecture/src/Contoso.Ordering.Infrastructure/Contoso.Ordering.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/22-architecture/tests/">
+    <Project Path="22-architecture/tests/Contoso.Ordering.ArchitectureTests/Contoso.Ordering.ArchitectureTests.csproj" />
+    <Project Path="22-architecture/tests/Contoso.Ordering.Domain.Tests/Contoso.Ordering.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/23-integration-testing/">
+    <Project Path="23-integration-testing/Contoso.Ordering.IntegrationTests/Contoso.Ordering.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/24-performance/">
+    <Project Path="24-performance/L24.Benchmarks/L24.Benchmarks.csproj" />
+    <Project Path="24-performance/L24.FastApi.Tests/L24.FastApi.Tests.csproj" />
+    <Project Path="24-performance/L24.FastApi/L24.FastApi.csproj" />
+    <Project Path="24-performance/L24.PricingAot/L24.PricingAot.csproj" />
+  </Folder>
+  <Folder Name="/25-cloud-native/">
+    <Project Path="25-cloud-native/Contoso.AppHost.Tests/Contoso.AppHost.Tests.csproj" />
+    <Project Path="25-cloud-native/Contoso.AppHost/Contoso.AppHost.csproj" />
+    <Project Path="25-cloud-native/Contoso.Ordering.Host/Contoso.Ordering.Host.csproj" />
+    <Project Path="25-cloud-native/Contoso.ServiceDefaults/Contoso.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>
