@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.4">
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
   <!-- Exercise 1: the AppHost. Set it as the startup project and press F5 (Docker must be running). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

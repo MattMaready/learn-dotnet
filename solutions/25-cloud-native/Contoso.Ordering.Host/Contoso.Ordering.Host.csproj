@@ -4,6 +4,10 @@
   <PropertyGroup>
     <ContainerRepository>contoso/ordering-api</ContainerRepository>
     <ContainerFamily>noble-chiseled</ContainerFamily>   <!-- minimal image: no shell, no package manager -->
+    <!-- This API serves no static files. Turning static web assets off also avoids a .NET 11 SDK
+         build error ("scoped css bundles do not have matching endpoints") that happens when one
+         web project references another. -->
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\22-architecture\src\Contoso.Ordering.Api\Contoso.Ordering.Api.csproj" />
